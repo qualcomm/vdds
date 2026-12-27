@@ -63,13 +63,13 @@ public:
 	/// Creates topic and subscribes to it.
 	/// @param[in] vd reference to the domain
 	/// @param[in] name subscriber name 
-	/// @param[in] topic_name topic name name 
+	/// @param[in] topic_name topic name 
 	/// @param[in] qsize size of the queue
 	/// @param[in] ntfr notifier pointer (null, cv, poll) 
 	explicit sub(domain& vd, const std::string& name, const std::string& topic_name,
 			size_t qsize = 16, notifier* ntfr = nullptr)
 	{
-		static_assert(sizeof(T) == sizeof(data), "data type size missmatch");
+		static_assert(sizeof(T) == sizeof(data), "data type size mismatch");
 
 		_topic = vd.create_topic(topic_name, T::data_type);
 		if (!_topic)

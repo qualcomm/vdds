@@ -54,7 +54,7 @@ namespace vdds {
 template<typename T>
 class pub {
 private:
-	vdds::pub_handle* _handle; ///> subscriber handle
+	vdds::pub_handle* _handle; ///> publisher handle
 	vdds::topic*      _topic;  ///> topic pointer
 
 public:
@@ -62,7 +62,7 @@ public:
 	/// Creates topic and registers new publisher
 	explicit pub(domain& vd, const std::string& name, const std::string& topic_name)
 	{
-		static_assert(sizeof(T) == sizeof(data), "data type size missmatch");
+		static_assert(sizeof(T) == sizeof(data), "data type size mismatch");
 
 		_topic  = vd.create_topic(topic_name, T::data_type);
 		if (!_topic)

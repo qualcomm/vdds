@@ -87,7 +87,7 @@ private:
 	/// Allocates new instance and copies the content.
 	cache* cache_copy();
 
-	/// Atomically swap cache pointer and release the orignal
+	/// Atomically swap cache pointer and release the original
 	void cache_swap(cache *n);
 
 	// Lock is needed only if this topic has multiple publishers
@@ -115,7 +115,7 @@ public:
 	/// Subscribe to this topic.
 	/// Creates subscriber queue.
 	/// @param[in] name subscriber name
-	/// @param[in] qsize size of the queue (num data elemenents)
+	/// @param[in] qsize size of the queue (num data elements)
 	/// @param[in] ntfr notifier (null, cv, polling)
 	/// @return pointer to the subscriber queue
 	sub_queue* subscribe(const std::string& name, unsigned int qsize = 16, notifier* ntfr = nullptr);
