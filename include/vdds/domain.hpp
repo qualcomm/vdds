@@ -86,7 +86,7 @@ public:
 	void dump(const query::filter& flt = query::filter{"any","any"});
 
 	/// Kick topics.
-	/// Wakeup all subscribers to the topics matching the filer.
+	/// Wakeup all subscribers to the topics matching the filter.
 	/// @param[in] flt query filter
 	void kick(const query::filter& flt = query::filter{"any","any"});
 

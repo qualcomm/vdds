@@ -38,7 +38,7 @@
 
 namespace vdds {
 
-/// Notifer interface.
+/// Notifier interface.
 /// Used for waking up subscriber threads.
 /// Multiple subscriber queues can share the same notifier
 class notifier {
@@ -57,7 +57,7 @@ public:
 	/// Get name.
 	const std::string& name() const { return _name; }
 
-	/// Wait for nofication with a timeout.
+	/// Wait for notification with a timeout.
 	/// @param t timeout (chrono duration)
 	virtual void wait_for(std::chrono::nanoseconds t = std::chrono::milliseconds(1)) = 0;
 
@@ -96,7 +96,7 @@ private:
 public:
 	notifier_cv() : notifier("cv"), _ft(0), _count(0) {}
 
-	/// Wait for contion signal or timeout.
+	/// Wait for condition signal or timeout.
 	/// @param[in] t timeout (chrono duration)
 	void wait_for(std::chrono::nanoseconds t) override
 	{
